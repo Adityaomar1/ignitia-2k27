@@ -1,0 +1,29 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Node modules
+node_modules/
+
+# Build files
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Dependencies and caches
+.npm/
+.cache/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+venv/
+.env/
+*.pyc

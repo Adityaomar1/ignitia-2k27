@@ -1,0 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@300;400;600&display=swap');
+:root{--gold:#c6f550;--red:#14b84e;--blue:#39ff88;--bg:#040a06;--card:#0b1a10;--tx:#eee}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0,#0a2a14,var(--bg) 45%);color:var(--tx);font-family:Montserrat,sans-serif;min-height:100vh}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 48px;border-bottom:1px solid #ffffff14;background:#030805}
+nav b{font:900 22px Cinzel,serif;color:var(--gold);letter-spacing:3px;text-decoration:none}
+nav a{color:#ccc;text-decoration:none;margin-left:28px}nav a:hover{color:var(--gold)}
+main{max-width:1150px;margin:auto;padding:40px 24px}
+h1{font:900 clamp(32px,5vw,56px) Cinzel,serif;background:linear-gradient(90deg,var(--gold),var(--red));-webkit-background-clip:text;color:transparent;margin:0 0 8px}
+.sub{color:#aaa;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+.card{background:var(--card);border:1px solid #ffffff14;border-radius:20px;padding:24px;transition:.25s}
+.card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 10px 40px #14b84e33}
+.card .ic{font-size:40px}.card h3{font:700 20px Cinzel,serif;color:var(--gold);margin:10px 0 4px}
+.tag{font-size:12px;color:var(--blue);letter-spacing:2px;text-transform:uppercase}
+.card p{color:#bbb;font-size:14px;line-height:1.6}.meta{font-size:13px;color:#999;margin:10px 0}
+.btn{display:inline-block;background:linear-gradient(90deg,var(--red),#0a7a32);color:#fff;border:0;border-radius:30px;padding:12px 26px;font:600 14px Montserrat;cursor:pointer;text-decoration:none}
+.btn.alt{background:#12301d}.btn.ghost{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+.price{float:right;color:var(--gold);font-weight:600;font-size:18px}
+.chips{display:flex;gap:10px;margin-bottom:26px;flex-wrap:wrap}.chip{padding:8px 18px;border:1px solid #ffffff30;border-radius:20px;cursor:pointer;font-size:13px}.chip.on{background:var(--gold);color:#000;border-color:var(--gold)}
+.box{max-width:640px;margin:auto}.box label{display:block;margin:14px 0 6px;font-size:13px;color:#aaa}
+input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #ffffff25;background:#06100a;color:#fff;font:14px Montserrat}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #ffffff12}.total{color:#2ee66b;font-size:26px;font-weight:600}
+.badge{background:#0b3a1d;color:#2ee66b;border-radius:20px;padding:5px 14px;font-size:12px}
+.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.m{padding:14px;border:1px solid #ffffff25;border-radius:12px;text-align:center;cursor:pointer;font-size:13px}.m.on{border-color:var(--gold);background:#c6f55022}
+.ticket{border:2px dashed var(--gold);border-radius:18px;padding:26px;text-align:center;background:linear-gradient(135deg,#0a2a14,#04140a)}
+.ticket .id{font:900 28px Cinzel;color:var(--gold);letter-spacing:3px;margin:10px 0}
+.err{color:#ff6b6b;margin-top:12px}table{width:100%;border-collapse:collapse}td,th{padding:14px;border-bottom:1px solid #ffffff14;text-align:left}th{color:var(--gold);font-family:Cinzel}
+footer{text-align:center;color:#666;padding:40px;font-size:13px}
+@media(max-width:700px){nav{padding:14px 18px}nav a{margin-left:14px}}

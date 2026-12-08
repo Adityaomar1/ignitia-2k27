@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Schedule · Ignitia 2k27</title><link rel=stylesheet href=style.css>
+<main><h1>Schedule</h1><div class=sub>Three days. Six missions. One team.</div><table><thead><tr><th>Date</th><th>Time</th><th>Event</th><th>Venue</th></tr></thead><tbody id=t></tbody></table></main>
+<script src=app.js></script><script>
+api("/api/events").then(d=>t.innerHTML=d.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(e=>`<tr><td>${fmt(e.date)}</td><td>${e.time}</td><td>${e.icon} ${e.name}</td><td>${e.venue}</td></tr>`).join(""))
+</script>

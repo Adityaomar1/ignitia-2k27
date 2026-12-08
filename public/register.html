@@ -1,0 +1,45 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Register · Ignitia 2k27</title><link rel=stylesheet href=style.css>
+<main><div class=box>
+<div id=s1><h1>Register</h1><div class=sub>Step 1 of 2 · Your details</div>
+<label>Event</label><select id=ev></select>
+<label>Full name</label><input id=name autocomplete=name><label>Email</label><input id=email type=email autocomplete=email>
+<label>Phone (10 digits)</label><input id=phone maxlength=10 inputmode=numeric autocomplete=tel-national><label>College</label><input id=college value="PSIT Kanpur">
+<label>Team members (optional)</label><input id=part placeholder="Names, comma separated">
+<p class=err id=e1></p><button class=btn id=b0 onclick=create()>Continue to payment →</button></div>
+
+<div id=s2 hidden><div style="display:flex;justify-content:space-between;align-items:center"><h1 style="font-size:32px">IGNITIA FEST</h1><span class=badge>Secured by Razorpay</span></div>
+<div class=sub>Step 2 of 2 · Review &amp; pay</div>
+<div class=row><span>Event</span><b id=oe></b></div><div class=row><span>Participant</span><b id=on></b></div><div class=row><span>Registration fee</span><b id=of></b></div>
+<div class=row><b>Total amount</b><span class=total id=ot></span></div>
+<p class=sub style="margin-top:18px">Pay with UPI, card, net banking or wallet. You'll receive your entry pass right after payment.</p>
+<button class=btn id=b1 onclick=pay() style="width:100%">Pay now</button>
+<p class=err id=e2></p></div>
+
+<div id=s3 hidden></div></div></main>
+<script src=app.js></script><script src="https://checkout.razorpay.com/v1/checkout.js"></script><script>
+let order;const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+api("/api/events").then(d=>{$("ev").innerHTML=d.map(e=>`<option value="${esc(e.id)}">${esc(e.name)} - ₹${e.fee}</option>`).join("");const q=new URLSearchParams(location.search).get("e");if(q)$("ev").value=q});
+
+async function create(){$("e1").textContent="";$("b0").disabled=true;
+try{order=await api("/api/orders",{eventId:$("ev").value,name:$("name").value.trim(),email:$("email").value.trim(),phone:$("phone").value.trim(),college:$("college").value.trim(),participants:$("part").value});
+$("oe").textContent=order.eventName;$("on").textContent=order.name;$("of").textContent=$("ot").textContent="₹"+order.amount.toFixed(2);
+$("b1").textContent="Pay ₹"+order.amount.toFixed(2);$("s1").hidden=true;$("s2").hidden=false}
+catch(e){$("e1").textContent=e.message}$("b0").disabled=false}
+
+function pay(){$("e2").textContent="";
+if(typeof Razorpay==="undefined"){$("e2").textContent="Could not load the payment window. Check your connection and refresh.";return}
+$("b1").disabled=true;
+const rz=new Razorpay({key:order.keyId,order_id:order.rzpOrderId,amount:order.amountPaise,currency:"INR",
+name:"Ignitia 2k27",description:order.eventName,theme:{color:"#14b84e"},
+prefill:{name:order.name,email:order.email,contact:order.phone},
+handler:verify,modal:{ondismiss:()=>{$("b1").disabled=false}}});
+rz.on("payment.failed",r=>{$("e2").textContent=(r.error&&r.error.description)||"Payment failed. Please try again.";$("b1").disabled=false});
+rz.open()}
+
+async function verify(r){$("e2").textContent="Confirming your payment…";
+try{const o=await api("/api/pay/verify",{orderId:order.orderId,razorpay_order_id:r.razorpay_order_id,razorpay_payment_id:r.razorpay_payment_id,razorpay_signature:r.razorpay_signature});
+$("s2").hidden=true;$("s3").hidden=false;
+$("s3").innerHTML=`<h1>You're in!</h1><div class=ticket>⚡ IGNITIA 2k27 ENTRY PASS<div class=id>${esc(o.ticketId)}</div><b>${esc(o.name)}</b><br>${esc(o.eventName)}<br><small>Payment ${esc(o.paymentId)} · ₹${esc(o.amount)} · ${esc((o.method||"online").toUpperCase())}</small></div><p class=sub>Show this pass at the venue. Screenshot it for safety. <a style="color:var(--gold)" href="events.html">Register for more →</a></p>`}
+catch(e){$("e2").textContent=e.message+" If money was deducted, contact the organisers with payment ID "+r.razorpay_payment_id+".";$("b1").disabled=false}}
+</script>
